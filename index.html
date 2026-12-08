@@ -263,8 +263,11 @@
   <div class="hero-inner">
     <h1>&#128138; Drug Match Challenge</h1>
     <p>Classic: match one answer type at a time. Triple: match class, mechanism and side effect all at once.</p>
+    <p style="margin-top:10px;font-size:0.82rem;color:#a8dadc;"><span style="font-weight:700;color:#2a9d8f;">🧪 2026 Cohort Drug List</span> &nbsp;|&nbsp; Blocks 1 &amp; 2 &nbsp;|&nbsp; Blocks 3–5 will be added as content is released</p>
+    <p style="font-size:0.8rem;color:#cce;font-style:italic;">Every drug you learn today is a patient you'll help tomorrow — good luck, you've got this! 💙</p>
   </div>
 </div>
+
 <div class="main">
   <!-- PROGRESS DASHBOARD -->
   <div class="prog-dashboard" id="progDashboard">
@@ -891,8 +894,16 @@ function cSelAns(text,el){
   if(isCorrect){
     st.correct++;st.streak++;const pts=10+Math.min(st.streak*2,10);st.score+=pts;
     st.matched.add(st.selectedDrug);recordCorrect(sel.id);
-    const bon=st.streak>=3?` <span style="color:var(--gold)">&#128293; ${st.streak} streak!</span>`:"";
-    msg(`Correct — <strong>${esc(sel.drug)}</strong> → ${esc(correctAns)} +${pts}${bon}`);st.selectedDrug=null;cRender();
+
+    // Fun correct messages
+    const funMsgs=["Nailed it! 🎯","Pharmacology genius! 🧠","That's the one! ⚡","Doctor energy! 👨‍⚕️","Yes! Keep going! 🔥","Brilliant! 🌟","Textbook perfect! 📚","On fire! 🔥","Outstanding! 💫","Absolutely correct! ✨"];
+    const funMsg=funMsgs[Math.floor(Math.random()*funMsgs.length)];
+    let bon="";
+    if(st.streak===10)bon=` <span style="color:var(--gold)">👑 10 in a row — are you Dan Mitchell?!</span>`;
+    else if(st.streak===5)bon=` <span style="color:var(--gold)">🚀 5 streak — you're on fire!</span>`;
+    else if(st.streak===3)bon=` <span style="color:var(--gold)">🔥 3 in a row!</span>`;
+    else if(st.streak>10)bon=` <span style="color:var(--gold)">👑 ${st.streak} streak — absolute legend!</span>`;
+    msg(`${funMsg} &nbsp;<strong>${esc(sel.drug)}</strong> → ${esc(correctAns)} &nbsp;<span style="color:var(--green)">+${pts}</span>${bon}`);st.selectedDrug=null;cRender();
     if(st.matched.size===st.current.length)finish();
   } else {
     st.streak=0;st.score=Math.max(0,st.score-3);recordWrong(sel.id);
